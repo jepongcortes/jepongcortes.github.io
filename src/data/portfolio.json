@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Character & prop production",
+    "category": "3D Game Art",
+    "link": "ArtStation",
+    "description": "From silhouette and high-resolution sculpting to UV layout, PBR texturing and final look-dev.",
+    "track": "3D Art",
+    "type": "link"
+  },
+  {
+    "title": "Realtime asset inspection",
+    "category": "3D Game Art",
+    "link": "Sketchfab",
+    "description": "Inspect form, topology and material response from multiple angles in a realtime viewer.",
+    "track": "3D Art",
+    "type": "link"
+  },
+  {
+    "title": "Sculpture & collectible forms",
+    "category": "3D Printables & Collectibles",
+    "link": "Unpublished 3D Drive",
+    "description": "Explore unpublished 3D work with an emphasis on anatomy, shape language and sculpted detail.",
+    "track": "3D Art",
+    "type": "link"
+  },
+  {
+    "title": "Autonomous multi-agent execution framework",
+    "category": "AI & Automation",
+    "link": "GitHub",
+    "description": "Agent roles, tool calls and review gates coordinate execution from a written specification.",
+    "track": "AI & Auto",
+    "type": "link"
+  },
+  {
+    "title": "AI-assisted 3D look-dev & character turnaround pipeline",
+    "category": "AI & Automation",
+    "link": "AI Samples Drive",
+    "description": "Multi-view references guide the base mesh. Human sculpting and surfacing resolve form and material faults.",
+    "track": "AI & Auto",
+    "type": "link"
+  },
+  {
+    "title": "Programmatic 2.5D/3D WebGL playable prototyping",
+    "category": "Playables & WebGL",
+    "link": "AI Samples Drive",
+    "description": "A rapid loop for testing controls, camera movement and frame budgets in browser-based vertical slices.",
+    "track": "AI & Auto",
+    "type": "link"
+  }
+]

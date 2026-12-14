@@ -1,0 +1,99 @@
+{
+  "name": "John Paul Cortes",
+  "role": "Lead 3D Artist & AI Orchestrator",
+  "email": "jpcortes0423@gmail.com",
+  "location": "Philippines · Global remote & async",
+  "availability": "Open to senior and lead 3D art roles, AI orchestration roles and upcoming advisory projects.",
+  "summary": {
+    "All": "I’m a Lead 3D Artist with 10+ years in production and experience in art direction. As an AI Orchestrator and Pipeline Engineer, I build agent workflows and interactive WebGL prototypes.",
+    "3D Art": "I bring 10+ years of 3D production and experience in art direction to character and prop teams. I take assets from sculpt and topology through PBR surfacing, lighting and engine proofing.",
+    "AI & Auto": "As an AI Orchestrator and Pipeline Engineer, I design autonomous execution loops and build WebGL prototypes with developer agents. My approach draws on 10+ years in 3D production and experience in art direction."
+  },
+  "skills": [
+    {
+      "track": "3D Art",
+      "title": "3D art & production · Expert · 10+ years",
+      "items": [
+        "ZBrush",
+        "Autodesk Maya",
+        "Substance 3D Painter",
+        "Marvelous Designer",
+        "Unreal Engine (asset proofing, lightmap baking and environment lighting)",
+        "Organic & hard-surface modeling",
+        "UV mapping",
+        "PBR texturing",
+        "Art direction experience"
+      ]
+    },
+    {
+      "track": "AI & Auto",
+      "title": "AI orchestration & pipelines",
+      "items": [
+        "Agentic architecture & autonomous execution loops",
+        "Antigravity 2.0",
+        "Google Cloud & Gemini API",
+        "Google Flow / Nano Banana",
+        "Tripo AI",
+        "MCP tooling & automation",
+        "Rapid Three.js / WebGL prototyping"
+      ]
+    },
+    {
+      "track": "",
+      "title": "Auxiliary tools & scope",
+      "items": [
+        "Blender (basic proficiency, AI-pipeline bridge)",
+        "Software and prototype delivery via developer agents. Manual legacy C++/C# engine maintenance is outside my scope."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "[EDIT: Role]",
+      "studio": "[EDIT: Studio Name]",
+      "years": "[EDIT: Years]"
+    },
+    {
+      "role": "[EDIT: Role]",
+      "studio": "[EDIT: Studio Name]",
+      "years": "[EDIT: Years]"
+    },
+    {
+      "role": "[EDIT: Role]",
+      "studio": "[EDIT: Studio Name]",
+      "years": "[EDIT: Years]"
+    }
+  ],
+  "links": [
+    {
+      "name": "ArtStation",
+      "url": "https://www.artstation.com/jpcortes",
+      "track": "3D Art"
+    },
+    {
+      "name": "Sketchfab",
+      "url": "https://sketchfab.com/jpcortes",
+      "track": "3D Art"
+    },
+    {
+      "name": "Unpublished 3D Drive",
+      "url": "https://drive.google.com/drive/folders/1DsW3n0l1Q5h2vznvyhK3PdZQcEFm_K8I",
+      "track": "3D Art"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/jepongcortes",
+      "track": "AI & Auto"
+    },
+    {
+      "name": "AI Samples Drive",
+      "url": "https://drive.google.com/drive/folders/1cEXQg7QhHSwWw_Spl0pSTcywUT544kGS?usp=drive_link",
+      "track": "AI & Auto"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jepongcortes",
+      "track": ""
+    }
+  ]
+}

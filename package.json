@@ -1,0 +1,39 @@
+{
+  "name": "jepongcortes.github.io",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/space-grotesk": "^5.2.5",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.19.1",
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.552.0",
+    "postprocessing": "6.37.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.174.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.16",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "0.174.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "playwright-core": "^1.60.0",
+    "prettier": "^3.6.2",
+    "tailwindcss": "4.1.16",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.1"
+  }
+}

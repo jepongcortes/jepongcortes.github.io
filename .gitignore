@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.qa/
+*.local
+.env*
+*.github.io.zip
