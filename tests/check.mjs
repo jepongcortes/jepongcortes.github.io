@@ -44,10 +44,38 @@ async function checkTrack(p) {
   assert(body.includes('Scope boundaries') && body.includes('4-Layer Enterprise IP Safety'))
   assert(!/[$€£₱]|pricing|\d+ USD/i.test(body))
   for (const list of ['.steps', '.safety ol']) assert.equal(await p.locator(list + ' li').count(), 4)
-  assert.match(
-    await p.locator('aside a.primary').getAttribute('href'),
-    /^mailto:jpcortes0423@gmail.com\?subject=/,
+  const title = await p.locator('aside h2').innerText()
+  const track = new URL(p.url()).hash.slice(1)
+  await p.getByRole('link', { name: 'Request Early Access / Intro Inquiry' }).click()
+  await waitPanel(p, track.replace('consulting/', 'contact/'))
+  const message = p.getByLabel('Your message')
+  const draft = await message.inputValue()
+  assert(draft.includes(title))
+  const edited = draft + '\n\nProject A & B + 3D?'
+  await message.fill(edited)
+  const gmail = new URL(await p.getByRole('link', { name: 'Open Gmail' }).getAttribute('href'))
+  const mail = new URL(await p.getByRole('link', { name: 'Open email app' }).getAttribute('href'))
+  assert.equal(gmail.origin, 'https://mail.google.com')
+  assert.equal(mail.protocol, 'mailto:')
+  assert.equal(mail.pathname, 'jpcortes0423@gmail.com')
+  assert.equal(gmail.searchParams.get('to'), mail.pathname)
+  assert.equal(gmail.searchParams.get('su'), 'Early access / ' + title)
+  assert.equal(mail.searchParams.get('subject'), gmail.searchParams.get('su'))
+  for (const link of [mail, gmail]) assert.equal(link.searchParams.get('body'), edited)
+  await p.getByRole('link', { name: 'Back to track' }).click()
+  await waitPanel(p, track)
+}
+const pinPositions = (p) =>
+  p.locator('.pin').evaluateAll((pins) =>
+    pins.map((pin) => {
+      const { x, y } = pin.getBoundingClientRect()
+      return [Math.round(x), Math.round(y)]
+    }),
   )
+async function checkLight(p, before, mode) {
+  await p.waitForSelector('[aria-label="' + mode + '"]')
+  await sleep(p, 400)
+  assert.deepEqual(await pinPositions(p), before, 'Changing the lighting moved the camera')
 }
 try {
   const p = await page()
@@ -71,11 +99,12 @@ try {
     await sleep(p, 240)
     const hover = await p.locator('.pin.active').getAttribute('data-pin', { timeout: 2500 })
     assert.equal(hover, String(i), 'hover ' + route)
+    const before = route === 'light' && (await pinPositions(p))
     await p.mouse.click(x, y)
     await p.mouse.move(20, 500)
     if (route === 'light') {
-      await p.waitForSelector('[aria-label="Studio Daylight"]')
-      await sleep(p, 1900)
+      await checkLight(p, before, 'Studio Daylight')
+      await sleep(p, 700)
       await shot(p, 'day')
       await click(p, 'Studio Daylight')
     } else {
@@ -98,6 +127,12 @@ try {
   await p.mouse.move(740, 400, { steps: 10 })
   await p.mouse.up()
   await p.mouse.wheel(0, -200)
+  await sleep(p, 950)
+  const rotated = await pinPositions(p)
+  await click(p, 'Toggle lighting')
+  await checkLight(p, rotated, 'Studio Daylight')
+  await click(p, 'Toggle lighting')
+  await checkLight(p, rotated, 'Night Foundry')
   await click(p, 'Reset camera')
   await sleep(p, 1100)
   await click(p, 'Viewport telemetry')
@@ -171,8 +206,9 @@ try {
   await sleep(m, 650)
   await shot(m, 'mobile')
   for (const [i, [, , route]] of targets.entries()) {
+    const before = route === 'light' && (await pinPositions(m))
     await m.locator('[data-pin="' + i + '"]').tap()
-    if (route === 'light') await m.waitForSelector('[aria-label="Studio Daylight"]')
+    if (route === 'light') await checkLight(m, before, 'Studio Daylight')
     else {
       await waitPanel(m, route)
       if (route.includes('consulting')) await checkTrack(m)

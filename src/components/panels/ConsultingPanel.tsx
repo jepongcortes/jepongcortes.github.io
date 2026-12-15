@@ -1,5 +1,4 @@
-import { ArrowRight, ArrowUpRight, ShieldCheck, Box, Printer, Gamepad2 } from 'lucide-react'
-import { site } from '../../config/site'
+import { ArrowRight, ShieldCheck, Box, Printer, Gamepad2 } from 'lucide-react'
 import { tracks, safety } from '../../data/consulting.json'
 
 export function TrackList() {
@@ -76,22 +75,8 @@ export function ConsultingPanel({ slug }: { slug?: string }) {
       </section>
       <h3>Scope boundaries</h3>
       <p>{track.scope}</p>
-      <a
-        className="action primary"
-        href={
-          'mailto:' +
-          site.email +
-          '?subject=' +
-          encodeURIComponent('Early access / ' + track.title) +
-          '&body=' +
-          encodeURIComponent(
-            'Hi John Paul,\n\nI’m interested in ' +
-              track.title +
-              '. Please share early access details when available.\n\nMy project is ',
-          )
-        }
-      >
-        Request Early Access / Intro Inquiry <ArrowUpRight />
+      <a className="action primary" href={'#contact/' + track.slug}>
+        Request Early Access / Intro Inquiry <ArrowRight />
       </a>
     </>
   )

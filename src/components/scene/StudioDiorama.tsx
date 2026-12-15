@@ -126,7 +126,7 @@ const builders = [TurntableBust, ResinPrinter, AgentConsole, SculptMonitor, Stud
 export function select(i: number) {
   const s = useAppStore.getState()
   if (s.panel) return
-  if (i === 5) s.toggleLight(true)
+  if (i === 5) s.toggleLight()
   else go(stations[i].path)
 }
 function Piece({ i }: { i: number }) {

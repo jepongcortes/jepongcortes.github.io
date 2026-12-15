@@ -2,6 +2,41 @@ import { useState, type FormEvent } from 'react'
 import { Mail, ArrowUpRight } from 'lucide-react'
 import { site } from '../../config/site'
 import { CopyEmail, Links } from './Shared'
+
+export function InquiryPanel({ title }: { title: string }) {
+  const [message, setMessage] = useState(
+    `Hi John Paul,\n\nI’m interested in ${title}. Could you share early access details or arrange an introductory call?`,
+  )
+  const subject = encodeURIComponent('Early access / ' + title)
+  const body = encodeURIComponent(message)
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}&su=${subject}&body=${body}`
+  return (
+    <>
+      <h2>
+        Early access inquiry<span>.</span>
+      </h2>
+      <p className="role">{title}</p>
+      <p>Edit the draft below, then open it in Gmail or your email app to review and send.</p>
+      <div className="actions flex flex-wrap items-center gap-3">
+        <span className="text-sm">{site.email}</span>
+        <CopyEmail />
+      </div>
+      <label className="block text-sm">
+        Your message
+        <textarea rows={7} maxLength={1200} value={message} onChange={(e) => setMessage(e.target.value)} />
+      </label>
+      <div className="actions flex flex-wrap gap-3">
+        <a className="action primary" href={gmail} target="_blank" rel="noopener noreferrer">
+          Open Gmail <ArrowUpRight />
+        </a>
+        <a className="action" href={`mailto:${site.email}?subject=${subject}&body=${body}`}>
+          <Mail /> Open email app
+        </a>
+      </div>
+    </>
+  )
+}
+
 export function ContactPanel() {
   const [status, set] = useState('')
   async function submit(e: FormEvent<HTMLFormElement>) {

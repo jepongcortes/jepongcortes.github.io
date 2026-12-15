@@ -3,7 +3,8 @@ import { ArrowLeft, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { stations } from '../scene/stations'
 import { go, useAppStore } from '../../store/useAppStore'
-import { ContactPanel } from './ContactPanel'
+import { ContactPanel, InquiryPanel } from './ContactPanel'
+import { tracks } from '../../data/consulting.json'
 import { CvPanel } from './CvPanel'
 import { ConsultingPanel } from './ConsultingPanel'
 import { WorkPanel } from './WorkPanel'
@@ -12,6 +13,7 @@ export { Fast2DView } from '../fallback/Fast2DView'
 export function Panels() {
   const { panel, lite, lens } = useAppStore()
   const [name, slug] = panel.split('/')
+  const inquiry = name === 'contact' && slug ? tracks.find((track) => track.slug === slug) : undefined
   const drawer = useRef<HTMLElement>(null)
   useEffect(() => {
     if (panel) {
@@ -46,9 +48,9 @@ export function Panels() {
           >
             <div className="drawer-head mono">
               {slug ? (
-                <a href="#consulting">
+                <a href={inquiry ? '#consulting/' + inquiry.slug : '#consulting'}>
                   <ArrowLeft />
-                  All tracks
+                  {inquiry ? 'Back to track' : 'All tracks'}
                 </a>
               ) : (
                 <span>Studio Foundry &nbsp; / &nbsp; {name}</span>
@@ -64,6 +66,8 @@ export function Panels() {
                 <CvPanel />
               ) : name === 'consulting' ? (
                 <ConsultingPanel slug={slug} />
+              ) : inquiry ? (
+                <InquiryPanel title={inquiry.title} />
               ) : (
                 <ContactPanel />
               )}

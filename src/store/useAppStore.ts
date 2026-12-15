@@ -2,7 +2,13 @@ import { create } from 'zustand'
 import { lenses, type Lens } from '../config/site'
 import { tracks } from '../data/consulting.json'
 
-export const routes = ['work', 'cv', 'consulting', 'contact', ...tracks.map((t) => 'consulting/' + t.slug)]
+export const routes = [
+  'work',
+  'cv',
+  'consulting',
+  'contact',
+  ...tracks.flatMap(({ slug }) => ['consulting/' + slug, 'contact/' + slug]),
+]
 export function route() {
   const hash = location.hash.slice(1)
   return routes.includes(hash) ? hash : ''
@@ -36,8 +42,7 @@ export const useAppStore = create<{
   reset: number
   ready: boolean
   hover: number
-  lampFocus: number
-  toggleLight: (focus?: boolean) => void
+  toggleLight: () => void
 }>((set) => ({
   filter: 'All',
   lens: lenses.includes(stored) ? stored : 'All',
@@ -56,9 +61,7 @@ export const useAppStore = create<{
   reset: 0,
   ready: false,
   hover: -1,
-  lampFocus: 0,
-  toggleLight: (focus = false) =>
-    set((s) => ({ day: !s.day, lampFocus: focus ? s.lampFocus + 1 : s.lampFocus })),
+  toggleLight: () => set((s) => ({ day: !s.day })),
 }))
 export const update = useAppStore.setState
 export const go = (path = '') => {

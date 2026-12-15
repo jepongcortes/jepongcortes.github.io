@@ -120,7 +120,7 @@ export function Hotspots() {
           onFocus={() => update({ hover: i })}
           onBlur={() => update({ hover: -1 })}
           onClick={() => {
-            if (i === 5) toggleLight(true)
+            if (i === 5) toggleLight()
             else go(s.path)
           }}
         >
@@ -179,7 +179,7 @@ export function ViewportToolbar() {
             )
           })}
           <em />
-          <button onClick={() => toggleLight()} aria-label={day ? 'Studio Daylight' : 'Night Foundry'}>
+          <button onClick={toggleLight} aria-label={day ? 'Studio Daylight' : 'Night Foundry'}>
             {day ? <Sun /> : <Moon />}
             <span>{day ? 'Studio Daylight' : 'Night Foundry'}</span>
           </button>
