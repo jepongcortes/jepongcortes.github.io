@@ -9,7 +9,6 @@ export function FoundryLighting() {
   const day = useAppStore((s) => s.day),
     v = useRef(Number(day))
   const key = useRef<T.DirectionalLight>(null),
-    lamp = useRef<T.PointLight>(null),
     fill = useRef<T.HemisphereLight>(null),
     rim = useRef<T.DirectionalLight>(null)
   useEffect(() => {
@@ -31,8 +30,6 @@ export function FoundryLighting() {
     key.current!.intensity = 1.12 + d * 0.68
     key.current!.color.setRGB(0.83 + 0.17 * d, 0.873 + 0.07 * d, 1 - 0.116 * d)
     rim.current!.intensity = 1.26 - 0.68 * d + 0.12 * Math.sin(clock.elapsedTime * 1.4)
-    lamp.current!.intensity = 6.4 - 5 * d
-    lamp.current!.color.setRGB(1, 0.364 + 0.551 * d, 0.093 + 0.71 * d)
   })
   return (
     <>
@@ -52,7 +49,6 @@ export function FoundryLighting() {
         shadow-camera-bottom={-6}
       />
       <directionalLight ref={rim} position={[3, 3, -5]} color="#64bbff" />
-      <pointLight ref={lamp} position={[-3.435, 2.53, -0.21]} distance={5} />
       <pointLight position={[2.125, 1.166, 1.22]} intensity={1.51} distance={2.41} color="#17c5ff" />
       <pointLight position={[0.2, 1, -1]} intensity={1.02} distance={2.51} color="#36b5fa" />
       <pointLight position={[3.505, 1.14, -0.643]} intensity={1.02} distance={1.77} color="#ff6326" />

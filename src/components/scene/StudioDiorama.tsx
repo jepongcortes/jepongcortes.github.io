@@ -122,7 +122,15 @@ function desk() {
   )
   return p
 }
-const builders = [TurntableBust, ResinPrinter, AgentConsole, SculptMonitor, StudioDossier, DeskLamp, desk]
+const builders = [
+  TurntableBust,
+  ResinPrinter,
+  AgentConsole,
+  SculptMonitor,
+  StudioDossier,
+  () => new DeskLamp(!useAppStore.getState().day),
+  desk,
+]
 export function select(i: number) {
   const s = useAppStore.getState()
   if (s.panel) return
@@ -174,19 +182,7 @@ function Piece({ i }: { i: number }) {
         >
         m.material.emissiveIntensity = 0.98 + 0.083 * Math.sin(t * 1.72 + n)
       }
-    if (i === 5) {
-      const day = useAppStore.getState().day
-      const shade = root.getObjectByName('shade')!
-      shade.rotation.z = T.MathUtils.damp(shade.rotation.z, day ? 0.42 : hover ? 0.61 : 0.55, 7, dt)
-      if (mode === 'PBR') {
-        const globe = root.getObjectByName('bulb')!.children[0] as T.Mesh<
-          T.BufferGeometry,
-          T.MeshStandardMaterial
-        >
-        const m = globe.material
-        m.emissiveIntensity = T.MathUtils.damp(m.emissiveIntensity, day ? 0.08 : 5, 5.5, dt)
-      }
-    }
+    if (root instanceof DeskLamp) root.updateLamp(!useAppStore.getState().day, dt)
     if (!station) return
     if (!pin.current?.isConnected) pin.current = document.querySelector('[data-pin="' + i + '"]')
     if (pin.current) {
