@@ -228,6 +228,9 @@ export function sentinel() {
   box(head, metal, [0, 0.8, 0.6], [0.108, 0.176, 0.055], 0.012, [0.22, 0, 0])
   return root
 }
+// Start just before the face passes the studio camera so both recessed eyes are visible.
+export const bustStartAngle = -0.51
+
 export function TurntableBust() {
   const p = new T.Group()
   cyl(p, black, [0, 0.08, 0], 1.08, 0.16)
@@ -243,7 +246,7 @@ export function TurntableBust() {
       0,
     ])
   }
-  const pivot = group(p, [0, 0.355, 0], [0, -0.22, 0], 'spin')
+  const pivot = group(p, [0, 0.355, 0], [0, bustStartAngle, 0], 'spin')
   cyl(pivot, metal, [0, 0.075, 0], 0.45, 0.15, 0.365)
   const slot = group(pivot, [0, 0.1, 0], undefined, 'heroBust')
   slot.add(sentinel())

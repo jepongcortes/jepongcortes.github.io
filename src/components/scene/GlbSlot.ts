@@ -99,9 +99,25 @@ export function finish(root: T.Object3D, mode: string, hover = false, warm = fal
       return
     }
     const highlight = (m: T.Material) => {
-      if (!(m instanceof T.MeshStandardMaterial) || m.emissive.getHex() !== 0) return m
+      if (!(m instanceof T.MeshStandardMaterial)) return m
+      const tint = warm ? '#ffae53' : '#38bdf8'
+      if (m.emissiveMap && m.emissiveMap !== m.map) {
+        // Apply the hover tint after the map so unlit armor highlights and the lights stay on.
+        const mat = m.clone()
+        mat.onBeforeCompile = (shader) => {
+          shader.uniforms.hoverTint = { value: new T.Color(tint).multiplyScalar(0.25) }
+          shader.fragmentShader =
+            'uniform vec3 hoverTint;\n' +
+            shader.fragmentShader.replace(
+              '#include <emissivemap_fragment>',
+              '#include <emissivemap_fragment>\ntotalEmissiveRadiance += hoverTint;',
+            )
+        }
+        return mat
+      }
+      if (m.emissive.getHex() !== 0) return m
       const mat = m.clone()
-      mat.emissive.set(warm ? '#ffae53' : '#38bdf8')
+      mat.emissive.set(tint)
       mat.emissiveIntensity = 0.25
       return mat
     }

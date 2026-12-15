@@ -21,7 +21,7 @@ import {
   texture,
 } from './kit'
 import { fillSlot, finish } from './GlbSlot'
-import { TurntableBust } from './props/TurntableBust'
+import { bustStartAngle, TurntableBust } from './props/TurntableBust'
 import { ResinPrinter } from './props/ResinPrinter'
 import { StudioDossier } from './props/StudioDossier'
 import { DeskLamp } from './props/DeskLamp'
@@ -151,7 +151,7 @@ function Piece({ i }: { i: number }) {
     if (i === 0) {
       const spin = root.getObjectByName('spin')!
       if (!hover)
-        spin.rotation.y += Math.min(dt, 0.045) * (0.034 + 0.26 * (1 - Math.cos(spin.rotation.y + 0.22)))
+        spin.rotation.y += Math.min(dt, 0.045) * (0.034 + 0.26 * (1 - Math.cos(spin.rotation.y - bustStartAngle)))
     }
     if (i === 1) {
       root.getObjectByName('lift')!.position.y = 1.9 + 0.183 * Math.sin(t * 1.25)
