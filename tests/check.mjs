@@ -100,14 +100,16 @@ try {
   const off = await floorColor(p)
   await shot(p, 'desktop')
   assert.equal(await p.locator('.pin').count(), 6)
+  assert.equal(await p.locator('[data-pin="0"] b').textContent(), '[01] 3D Game Assets')
   assert.match(await p.locator('[data-pin="1"] b').textContent(), /\[02\] 3D printables/)
   assert.match(await p.locator('[data-pin="2"] b').textContent(), /\[03\] AI & playables/)
+  assert.equal(await p.locator('[data-pin="3"] b').textContent(), '[04] Work Gallery')
   // Exercise real raycasting without using the accessible hotspot buttons.
   const targets = [
-    [0, 500, 415, 'work'],
+    [0, 500, 415, 'consulting/game-assets'],
     [1, 998, 536, 'consulting/3d-printables'],
     [2, 1068, 433, 'consulting/no-code-gamedev'],
-    [3, 748, 346, 'consulting/game-assets'],
+    [3, 748, 346, 'work'],
     [4, 542, 633, 'cv'],
     [5, 422, 320, 'light'],
   ]

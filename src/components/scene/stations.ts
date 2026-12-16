@@ -6,8 +6,8 @@ export const stations = [
   {
     pin: 0,
     id: 'turntable-bust',
-    title: 'Work gallery',
-    path: 'work',
+    title: '3D Game Assets',
+    path: 'consulting/game-assets',
     pos: [-2.548, 0, 0.189],
     angle: 0,
     anchor: [-1.128, 1.946, 0.18],
@@ -36,8 +36,8 @@ export const stations = [
   {
     pin: 3,
     id: 'sculpt-monitor',
-    title: '3D game assets',
-    path: 'consulting/game-assets',
+    title: 'Work Gallery',
+    path: 'work',
     pos: [0.09, 0, -1.72],
     angle: -0.054,
     anchor: [0.02, 2.933, 0],
