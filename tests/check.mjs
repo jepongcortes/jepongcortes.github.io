@@ -104,12 +104,12 @@ try {
   assert.match(await p.locator('[data-pin="2"] b').textContent(), /\[03\] AI & playables/)
   // Exercise real raycasting without using the accessible hotspot buttons.
   const targets = [
-    [0, 527, 442, 'work'],
-    [1, 1034, 444, 'consulting/3d-printables'],
-    [2, 995, 359, 'consulting/no-code-gamedev'],
-    [3, 748, 309, 'consulting/game-assets'],
-    [4, 620, 647, 'cv'],
-    [5, 360, 320, 'light'],
+    [0, 500, 415, 'work'],
+    [1, 998, 536, 'consulting/3d-printables'],
+    [2, 1068, 433, 'consulting/no-code-gamedev'],
+    [3, 748, 346, 'consulting/game-assets'],
+    [4, 542, 633, 'cv'],
+    [5, 422, 320, 'light'],
   ]
   for (const [i, x, y, route] of targets) {
     await p.mouse.move(x, y)

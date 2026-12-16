@@ -19,7 +19,7 @@ export const stations = [
     title: '3D printables',
     path: 'consulting/3d-printables',
     pos: figurinePosition,
-    angle: -0.44,
+    angle: 0,
     anchor: [0.83, 0.23, 0.48],
     focus: [figurinePosition[0], 1, figurinePosition[2]],
   },
@@ -60,7 +60,7 @@ export const stations = [
     path: 'light',
     pos: [-4.23, 0, -1.16],
     angle: -0.19,
-    anchor: [-0.14, 3.12, 0.22],
+    anchor: [-0.41, 2.25, 0.12],
     focus: [-3.5, 1.6, -1],
   },
 ] as const

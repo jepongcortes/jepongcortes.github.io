@@ -47,7 +47,7 @@ export function ConsultingPanel({ slug }: { slug?: string }) {
           <span key={t}>{t}</span>
         ))}
       </div>
-      <h3>Production pipeline</h3>
+      <h3>What’s included</h3>
       <ol className="steps">
         {track.steps.map(([title, detail], i) => (
           <li key={title}>

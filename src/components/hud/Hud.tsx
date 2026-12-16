@@ -96,9 +96,9 @@ export function Intro() {
           <>
             AI Orchestrator & Pipeline Engineer
             <br />
-            Autonomous agent loops · Antigravity 2.0
+            AI-assisted 3D art & production automation
             <br />
-            Google Cloud, Gemini API & Three.js / WebGL
+            Playable prototypes for the web
           </>
         )}
       </p>

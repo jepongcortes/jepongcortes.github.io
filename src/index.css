@@ -201,7 +201,7 @@ nav a[aria-current]:after {
   z-index: 2;
 }
 .intro {
-  top: 6%;
+  top: 4%;
   left: 4%;
   pointer-events: none;
 }

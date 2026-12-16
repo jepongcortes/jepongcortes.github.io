@@ -229,7 +229,7 @@ export function sentinel() {
   return root
 }
 // Start just before the face passes the studio camera so both recessed eyes are visible.
-export const bustStartAngle = -0.51
+export const bustStartAngle = -0.07
 
 export function TurntableBust() {
   const p = new T.Group()

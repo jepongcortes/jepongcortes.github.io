@@ -67,7 +67,7 @@ export default function StudioCanvas() {
       orthographic
       shadows
       dpr={[1, low ? 1.5 : 2]}
-      camera={{ near: 0.1, far: 90, position: [-5, 8, 14] }}
+      camera={{ near: 0.1, far: 90, position: [0, 8.82, 14] }}
       gl={{ antialias: true, alpha: true, toneMapping: NoToneMapping }}
     >
       <CameraRig />

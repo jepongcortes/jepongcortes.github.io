@@ -5,9 +5,9 @@
   "location": "Philippines · Global remote & async",
   "availability": "Open to senior and lead 3D art roles, AI orchestration roles and upcoming advisory projects.",
   "summary": {
-    "All": "I’m a Lead 3D Artist with 10+ years in production and experience in art direction. As an AI Orchestrator and Pipeline Engineer, I build agent workflows and interactive WebGL prototypes.",
+    "All": "I’m a Lead 3D Artist with 10+ years in production and experience in art direction. I also help teams automate production tasks and test gameplay ideas with interactive WebGL prototypes.",
     "3D Art": "I bring 10+ years of 3D production and experience in art direction to character and prop teams. I take assets from sculpt and topology through PBR surfacing, lighting and engine proofing.",
-    "AI & Auto": "As an AI Orchestrator and Pipeline Engineer, I design autonomous execution loops and build WebGL prototypes with developer agents. My approach draws on 10+ years in 3D production and experience in art direction."
+    "AI & Auto": "I help studios use AI to automate repetitive production work, explore character designs and test gameplay ideas in the browser. I bring 10+ years of 3D production experience and a background in art direction."
   },
   "skills": [
     {
@@ -29,12 +29,9 @@
       "track": "AI & Auto",
       "title": "AI orchestration & pipelines",
       "items": [
-        "Agentic architecture & autonomous execution loops",
-        "Antigravity 2.0",
-        "Google Cloud & Gemini API",
-        "Google Flow / Nano Banana",
-        "Tripo AI",
-        "MCP tooling & automation",
+        "Production automation",
+        "AI-assisted character design and 3D look development",
+        "Automated asset quality checks",
         "Rapid Three.js / WebGL prototyping"
       ]
     },
@@ -42,8 +39,8 @@
       "track": "",
       "title": "Auxiliary tools & scope",
       "items": [
-        "Blender (basic proficiency, AI-pipeline bridge)",
-        "Software and prototype delivery via developer agents. Manual legacy C++/C# engine maintenance is outside my scope."
+        "Blender (basic proficiency)",
+        "Software prototyping and delivery. Manual legacy C++/C# engine maintenance is outside my scope."
       ]
     }
   ],

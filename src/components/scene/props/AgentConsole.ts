@@ -30,7 +30,7 @@ export function AgentConsole() {
     c.fillRect(0, 0, 448, 300)
     c.fillStyle = '#58e7ff'
     c.font = 'bold 27px monospace'
-    c.fillText('>_ AGENT OS', 21, 41)
+    c.fillText('>_ PLAY TEST', 21, 41)
     for (let i = 0; i < 12; i++) {
       c.fillStyle = i % 3 ? '#2dc6ef' : '#ff9630'
       c.fillRect(22 + (i % 3) * 14, 65 + i * 18, 128 + 67 * Math.cos(i * 53), 6)

@@ -6,6 +6,11 @@ import type { OrbitControls as Controls } from 'three-stdlib'
 import { useAppStore } from '../../store/useAppStore'
 import { stations } from './stations'
 
+// The front edge of the desk faces +Z. Both views share that center line.
+const deskDirection = new T.Vector3(0, 8.82, 14).normalize()
+const printDirection = new T.Vector3(0, 2.65, 16.64).normalize()
+const orbitLimit = T.MathUtils.degToRad(30)
+
 export function CameraRig() {
   const ref = useRef<Controls>(null),
     moving = useRef(false),
@@ -22,10 +27,10 @@ export function CameraRig() {
     const ctrl = ref.current!
     const focus = stations.find((s) => s.path === panel)
     const phone = w < 760
-    const base = Math.min(w / (phone ? 11.55 : 13.84), h / (phone ? 10.9 : w <= 940 ? 10.86 : 9.1))
-    // Lower the viewing angle to see the figurine's face beneath the fringe.
+    const base = Math.min(w / (phone ? 11.55 : 13.84), h / (phone ? 10.9 : w <= 940 ? 10.86 : 9.5))
+    // Lower the viewing angle to frame the printables display.
     const figurine = focus?.id === 'print-figurine' && (!phone || h >= 546)
-    const dir = (figurine ? new T.Vector3(-9, 2.65, 14) : new T.Vector3(-6.61, 8.82, 14)).normalize()
+    const dir = figurine ? printDirection : deskDirection
     const right = new T.Vector3().crossVectors(camera.up, dir).normalize()
     const up = new T.Vector3().crossVectors(dir, right)
     const goal = dest.current.set(0, 1.015, 0)
@@ -43,12 +48,7 @@ export function CameraRig() {
       if (focus) goal.fromArray(focus.focus)
       goal.addScaledVector(right, (w - available) / 2 / zoom.current)
     } else {
-      zoom.current = base
-      goal.addScaledVector(up, phone ? 0.35 : w <= 940 ? -0.48 : -0.185)
-      if (lens !== 'All') {
-        goal.addScaledVector(right, lens === '3D Art' ? -0.381 : 0.381)
-        zoom.current *= 1.035
-      }
+      zoom.current = lens === 'All' ? base : base * 1.035
     }
     eye.current.copy(goal).addScaledVector(dir, 20)
     moving.current = true
@@ -86,8 +86,8 @@ export function CameraRig() {
       rotateSpeed={0.65}
       minPolarAngle={0.35}
       maxPolarAngle={1.425}
-      minAzimuthAngle={-1.49}
-      maxAzimuthAngle={1.44}
+      minAzimuthAngle={-orbitLimit}
+      maxAzimuthAngle={orbitLimit}
       minZoom={Math.min(w, h) / 18}
       maxZoom={Math.max(w, h) / 3}
       onStart={() => {

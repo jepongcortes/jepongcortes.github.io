@@ -24,18 +24,18 @@
     "type": "link"
   },
   {
-    "title": "Autonomous multi-agent execution framework",
+    "title": "AI production automation",
     "category": "AI & Automation",
     "link": "GitHub",
-    "description": "Agent roles, tool calls and review gates coordinate execution from a written specification.",
+    "description": "Explore projects that automate repetitive tasks and give teams a way to review the results.",
     "track": "AI & Auto",
     "type": "link"
   },
   {
-    "title": "AI-assisted 3D look-dev & character turnaround pipeline",
+    "title": "AI-assisted 3D look development & character turnarounds",
     "category": "AI & Automation",
     "link": "AI Samples Drive",
-    "description": "Multi-view references guide the base mesh. Human sculpting and surfacing resolve form and material faults.",
+    "description": "Compare character proportions, silhouettes and material details across multiple views.",
     "track": "AI & Auto",
     "type": "link"
   },

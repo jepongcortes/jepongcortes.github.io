@@ -11,15 +11,12 @@
       "title": "AI-Assisted 3D Game Assets",
       "audience": ["Game studios", "3D art outsource houses", "Character & prop teams"],
       "steps": [
-        ["Multi-view turnarounds", "Generate aligned views in Google Flow / Nano Banana."],
-        ["Rapid base mesh", "Build an initial volume with Tripo AI."],
+        ["Character & prop turnarounds", "Compare proportions and design details across aligned views."],
+        ["Early 3D blockout", "Review the silhouette and scale in 3D before committing to fine detail."],
+        ["Mesh quality checks", "Check topology and edge flow against your studio’s delivery requirements."],
         [
-          "Clean topology & automated QA",
-          "Review edge flow and check the mesh against delivery requirements."
-        ],
-        [
-          "Human polish & look-dev",
-          "Refine in ZBrush, Maya and Substance 3D Painter. Check lighting and proof assets in Unreal Engine."
+          "Final art & engine review",
+          "See how the finished sculpt and materials respond to lighting in Unreal Engine."
         ]
       ],
       "outcome": "Target a 40–70% reduction in concept-to-blockout time while preserving production topology and studio art standards.",
@@ -35,30 +32,30 @@
         "Bespoke organic jewelry designers"
       ],
       "steps": [
-        ["Align the 2D concept", "Review the sketch, silhouette and target dimensions."],
-        ["Break down components", "Separate modular parts and generate the AI base sculpt."],
-        ["Sculpt at millimeter scale", "Finish forms and details in ZBrush at output scale."],
+        ["Design review", "Confirm the silhouette and dimensions of the finished piece."],
+        ["Modular parts", "Review where parts separate and how the joints fit together."],
+        ["Detailed sculpt", "Check that fine details read clearly at the intended print size."],
         [
-          "Prepare for resin or lost-wax casting",
-          "Check watertightness, hollowing, pre-keyed joints and tolerances."
+          "Print & casting checks",
+          "Check the files for gaps and verify joint tolerances for resin printing or lost-wax casting."
         ]
       ],
-      "outcome": "The aim is to take a rough sketch to print-ready, keyed SubTools in hours instead of days.",
+      "outcome": "The goal is to turn your sketch into a print-ready sculpt with keyed parts in hours instead of days.",
       "scope": "Digital sculpting and file preparation only. Physical test prints, casting and manufacturing remain with the production partner."
     },
     {
       "slug": "no-code-gamedev",
       "title": "AI No-Code Game Dev & Playables",
-      "label": "AI-Accelerated Prototyping, Playables & Agentic Tooling",
+      "label": "Browser prototypes, playable ads & production automation",
       "audience": ["Indie founders", "Non-technical creators", "Mobile game & playable-ad teams"],
       "steps": [
-        ["Persistent agent OS & spec", "Set up project memory and execution rules in Antigravity 2.0."],
-        ["Rapid vertical slice", "Generate a playable Three.js / WebGL prototype."],
-        ["Performance & telemetry QA", "Check frame times at each stage against a 60 FPS target."],
-        ["Engine MCP automation & handoff", "Connect tools and document the workflow for the team."]
+        ["Prototype brief", "Define the core interaction and the question your playtest should answer."],
+        ["Playable demo", "Try the controls and camera movement directly in a browser."],
+        ["Performance review", "Check how smoothly the prototype runs against a 60 FPS target."],
+        ["Team handoff", "Get instructions for running the prototype and using any project automation."]
       ],
       "outcome": "Test the core interaction in a browser before committing to full production.",
-      "scope": "Covers AI-accelerated prototypes, WebGL playables and agentic workflow automation. Excludes manual legacy C++/C# engine maintenance."
+      "scope": "Covers AI-assisted prototypes, WebGL playables and production automation. Excludes manual legacy C++/C# engine maintenance."
     }
   ]
 }
