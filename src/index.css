@@ -175,22 +175,11 @@ nav a[aria-current]:after {
   overflow: hidden;
   background: radial-gradient(ellipse at 51% 51%, #1b2a37 0, #101820 45%, #0a0e13 79%, #090b10);
 }
-.stage:before,
 .stage:after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.stage:before {
-  background: radial-gradient(ellipse at 54% 51%, #8c9bad, #414e62 54%, #19212d 88%);
-  opacity: 0;
-  transition: 0.6s;
-}
-.stage.day:before {
-  opacity: 1;
-}
-.stage:after {
   background: radial-gradient(ellipse at 50% 50%, transparent 52%, #080b1090 100%);
   z-index: 1;
 }
@@ -254,12 +243,6 @@ h1 span {
   color: #afbdcc;
   line-height: 1.6;
   letter-spacing: -0.015em;
-}
-.day .intro p,
-.day .instructions,
-.day .telemetry {
-  color: #eef6ff;
-  text-shadow: 0 1px 5px #101e30;
 }
 .pins {
   inset: 0;
@@ -330,7 +313,8 @@ h1 span {
   bottom: 5.8%;
   left: 3.6%;
   gap: 24px;
-  color: #9eafbf;
+  color: #d4dfea;
+  text-shadow: 0 1px 4px #080b10;
   letter-spacing: 0;
   text-transform: none;
   font-size: 12px;
@@ -350,7 +334,8 @@ h1 span {
   gap: 12px;
 }
 .telemetry {
-  color: #93a6b9;
+  color: #c6d5e1;
+  text-shadow: 0 1px 4px #080b10;
   letter-spacing: 0.025em;
   gap: 10px;
   white-space: pre;
@@ -383,8 +368,8 @@ h1 span {
   background: #ffffff21;
   margin: 0 5px;
 }
-.toolbar button[aria-label*='Night'] svg {
-  color: #ffbf78;
+.toolbar button[aria-checked='true'] svg {
+  color: #ffda76;
 }
 .loading {
   top: 50%;

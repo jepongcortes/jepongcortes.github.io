@@ -42,9 +42,9 @@ const desk = new T.Quaternion().setFromEuler(new T.Euler(-0.74, 0, 0.37))
 
 export class DeskLamp extends T.Group {
   private readonly indicator = amber.clone()
-  private readonly bulb = lit('#ffd193', 0)
+  private readonly bulb = lit('#ffdb80', 0)
   private readonly shade = group(this, [0.8, 3.21, 0.069], undefined, 'shade')
-  private readonly beam = new T.SpotLight('#ffa353', 0, 6, 0.88, 0.65)
+  private readonly beam = new T.SpotLight('#ffd35e', 0, 9, 1.05, 0.75)
 
   constructor(on: boolean) {
     super()

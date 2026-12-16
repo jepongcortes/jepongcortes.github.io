@@ -17,7 +17,7 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   }
 }
 export default function App() {
-  const { lite, day, panel, ready, hover, setLite } = useAppStore()
+  const { lite, panel, ready, hover, setLite } = useAppStore()
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
@@ -34,9 +34,7 @@ export default function App() {
       {lite ? (
         <Fast2DView />
       ) : (
-        <main
-          className={'stage ' + (day ? 'day ' : '') + (panel ? 'focus ' : '') + (hover !== -1 ? 'over' : '')}
-        >
+        <main className={'stage ' + (panel ? 'focus ' : '') + (hover !== -1 ? 'over' : '')}>
           <Boundary>
             <Suspense fallback={null}>
               <Canvas />

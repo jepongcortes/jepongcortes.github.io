@@ -8,7 +8,7 @@ Use Node 20 or 22. Run `npm ci`, then `npm run dev`. Use `npm run build` for the
 
 ## Replace content
 
-- **Models** — Drop self-contained, upright (+Y, front +Z) GLBs in `public/models/`. Use `hero-bust.glb`, `print-figurine.glb` or `game-prop.glb`. To use different filenames edit `public/models/manifest.json`. Missing, null or unreadable models keep the procedural props. Draco decoders ship locally.
+- **Models** — Drop self-contained, upright (+Y, front +Z) GLBs in `public/models/`. Use `hero-bust.glb`, `natsume-maya.glb` or `game-prop.glb`. To use different filenames edit `public/models/manifest.json`. Missing, null or unreadable models keep the procedural bust, figurine stand or game prop. Draco decoders ship locally.
 - **CV** — Edit the three marked slots in `src/data/cv.json`. Only completed entries appear. Add `public/cv/John_Paul_Cortes_CV.pdf` for direct downloads. Until then the button opens the printable CV.
 - **Gallery** — Edit `src/data/portfolio.json`. For a link use `"type": "link"` with a profile name in `link` or an external URL in `src`. For other types use `src` with a public path like `/models/example.glb` for `glb`, `/textures/render.jpg` for `image`, or a Sketchfab embed URL for `sketchfab`. A profile in `link` can provide the 2D alternative to a model.
 - **Studio** — Replace `public/textures/monitor-screen.png` for the monitor and `public/textures/studio.jpg` for the static preview. Restart dev or rebuild after adding or removing assets.

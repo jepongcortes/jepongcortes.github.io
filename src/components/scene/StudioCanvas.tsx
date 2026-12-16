@@ -47,7 +47,6 @@ function Telemetry() {
   return null
 }
 export default function StudioCanvas() {
-  const day = useAppStore((s) => s.day)
   const [supported] = useState(() => {
     try {
       const test = document.createElement('canvas').getContext('webgl2')
@@ -80,8 +79,8 @@ export default function StudioCanvas() {
         sectionSize={3.55}
         cellThickness={0.56}
         sectionThickness={0.79}
-        cellColor={day ? '#536279' : '#273546'}
-        sectionColor={day ? '#8295ad' : '#37485c'}
+        cellColor="#273546"
+        sectionColor="#37485c"
         fadeDistance={38}
         fadeStrength={1.6}
         infiniteGrid

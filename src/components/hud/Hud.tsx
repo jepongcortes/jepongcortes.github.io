@@ -11,8 +11,8 @@ import {
   Mouse,
   MousePointer2,
   Orbit,
-  Sun,
-  Moon,
+  Lightbulb,
+  LightbulbOff,
   SlidersHorizontal,
 } from 'lucide-react'
 import { lenses, site } from '../../config/site'
@@ -109,24 +109,24 @@ export function Hotspots() {
   const { hover, toggleLight } = useAppStore()
   return (
     <div className="pins">
-      {stations.map((s, i) => (
+      {stations.map((s) => (
         <button
           key={s.id}
-          className={'pin ' + (hover === i ? 'active ' : '') + (i === 5 ? 'warm' : '')}
+          className={'pin ' + (hover === s.pin ? 'active ' : '') + (s.id === 'desk-lamp' ? 'warm' : '')}
           aria-label={s.title}
-          data-pin={i}
-          onPointerEnter={() => update({ hover: i })}
+          data-pin={s.pin}
+          onPointerEnter={() => update({ hover: s.pin })}
           onPointerLeave={() => update({ hover: -1 })}
-          onFocus={() => update({ hover: i })}
+          onFocus={() => update({ hover: s.pin })}
           onBlur={() => update({ hover: -1 })}
           onClick={() => {
-            if (i === 5) toggleLight()
+            if (s.id === 'desk-lamp') toggleLight()
             else go(s.path)
           }}
         >
           <span />{' '}
           <b>
-            [0{i + 1}] {s.title}
+            [0{s.pin + 1}] {s.title}
           </b>
         </button>
       ))}
@@ -135,7 +135,7 @@ export function Hotspots() {
 }
 const icons = [Box, Circle, Boxes]
 export function ViewportToolbar() {
-  const { shader, day, toggleLight } = useAppStore()
+  const { shader, lampOn, toggleLight } = useAppStore()
   const [collapsed, toggle] = useState(false)
   return (
     <>
@@ -179,9 +179,9 @@ export function ViewportToolbar() {
             )
           })}
           <em />
-          <button onClick={toggleLight} aria-label={day ? 'Studio Daylight' : 'Night Foundry'}>
-            {day ? <Sun /> : <Moon />}
-            <span>{day ? 'Studio Daylight' : 'Night Foundry'}</span>
+          <button onClick={toggleLight} role="switch" aria-label="Desk lamp" aria-checked={lampOn}>
+            {lampOn ? <Lightbulb /> : <LightbulbOff />}
+            <span>{lampOn ? 'Lamp on' : 'Lamp off'}</span>
           </button>
           <em />
           <button

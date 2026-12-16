@@ -30,7 +30,7 @@ export function Fast2DView() {
         <button className="still" onClick={() => setLite(false)}>
           <img
             src="/textures/studio.jpg"
-            alt="Isometric studio with a rotating armored bust, resin printer and workstation"
+            alt="Isometric studio with an armored bust, dual monitors, a holographic game console and a Natsume Maya figurine"
           />
           <span className="action">
             <Box />

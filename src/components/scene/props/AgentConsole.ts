@@ -65,6 +65,9 @@ export function AgentConsole() {
     ),
   )
   const base = group(p, [-0.624, 0.338, -0.176])
+  const glow = new T.PointLight('#17c5ff', 1.51, 2.41)
+  glow.position.y = 0.828
+  base.add(glow)
   cyl(base, black, [0, 0, 0], 0.424, 0.076)
   for (let i = 0; i < 3; i++) ring(base, cyan, [0, 0.041 + i * 0.011, 0], 0.364 - i * 0.08)
   const holo = group(base, [0, 0.626, 0], undefined, 'float')

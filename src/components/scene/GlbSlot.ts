@@ -31,7 +31,7 @@ export async function loadModel(path: string, height: number) {
 export async function fillSlot(root: T.Group, live: () => boolean) {
   const files = await manifest
   // Match the original turntable bust's measured height, including its antennae.
-  for (const [key, height] of Object.entries({ heroBust: 2.597, resinPrinterModel: 1, gameProp: 0.55 })) {
+  for (const [key, height] of Object.entries({ heroBust: 2.597, printFigurine: 1.94, gameProp: 0.55 })) {
     const slot = root.getObjectByName(key),
       file = files?.[key]
     if (!slot || typeof file !== 'string' || !file) continue

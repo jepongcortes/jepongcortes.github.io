@@ -72,10 +72,22 @@ const pinPositions = (p) =>
       return [Math.round(x), Math.round(y)]
     }),
   )
-async function checkLight(p, before, mode) {
-  await p.waitForSelector('[aria-label="' + mode + '"]')
+async function checkLight(p, before, on) {
+  await p.getByRole('switch', { name: 'Desk lamp', checked: on }).waitFor()
   await sleep(p, 400)
   assert.deepEqual(await pinPositions(p), before, 'Changing the lighting moved the camera')
+}
+// Sample the rendered floor left of the desk, including the background behind the WebGL canvas.
+async function floorColor(p) {
+  const patch = await p.screenshot({ clip: { x: 135, y: 580, width: 50, height: 50 } })
+  return p.evaluate(async (src) => {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    const ctx = document.createElement('canvas').getContext('2d')
+    ctx.drawImage(image, 0, 0, 1, 1)
+    return Array.from(ctx.getImageData(0, 0, 1, 1).data)
+  }, 'data:image/png;base64,' + patch.toString('base64'))
 }
 try {
   const p = await page()
@@ -84,17 +96,22 @@ try {
   await p.waitForFunction(() => document.querySelector('#stats')?.textContent.includes('K TRIS'))
   await sleep(p)
   console.log('Desktop ready', await p.locator('#stats').innerText())
+  assert.equal(await p.getByRole('switch', { name: 'Desk lamp' }).isChecked(), false)
+  const off = await floorColor(p)
   await shot(p, 'desktop')
+  assert.equal(await p.locator('.pin').count(), 6)
+  assert.match(await p.locator('[data-pin="1"] b').textContent(), /\[02\] 3D printables/)
+  assert.match(await p.locator('[data-pin="2"] b').textContent(), /\[03\] AI & playables/)
   // Exercise real raycasting without using the accessible hotspot buttons.
   const targets = [
-    [527, 442, 'work'],
-    [975, 312, 'consulting/3d-printables'],
-    [1025, 481, 'consulting/no-code-gamedev'],
-    [748, 309, 'consulting/game-assets'],
-    [620, 647, 'cv'],
-    [360, 320, 'light'],
+    [0, 527, 442, 'work'],
+    [1, 1034, 444, 'consulting/3d-printables'],
+    [2, 995, 359, 'consulting/no-code-gamedev'],
+    [3, 748, 309, 'consulting/game-assets'],
+    [4, 620, 647, 'cv'],
+    [5, 360, 320, 'light'],
   ]
-  for (const [i, [x, y, route]] of targets.entries()) {
+  for (const [i, x, y, route] of targets) {
     await p.mouse.move(x, y)
     await sleep(p, 240)
     const hover = await p.locator('.pin.active').getAttribute('data-pin', { timeout: 2500 })
@@ -103,10 +120,13 @@ try {
     await p.mouse.click(x, y)
     await p.mouse.move(20, 500)
     if (route === 'light') {
-      await checkLight(p, before, 'Studio Daylight')
+      await checkLight(p, before, true)
       await sleep(p, 700)
-      await shot(p, 'day')
-      await click(p, 'Studio Daylight')
+      await shot(p, 'lamp-on')
+      const [red, green, blue] = await floorColor(p)
+      assert(red > off[0] && green > off[1] && red > green && green > blue, 'Expected warm yellow floor light')
+      await p.getByRole('switch', { name: 'Desk lamp' }).click()
+      await checkLight(p, before, false)
     } else {
       await waitPanel(p, route)
       await sleep(p, 430)
@@ -130,9 +150,9 @@ try {
   await sleep(p, 950)
   const rotated = await pinPositions(p)
   await click(p, 'Toggle lighting')
-  await checkLight(p, rotated, 'Studio Daylight')
+  await checkLight(p, rotated, true)
   await click(p, 'Toggle lighting')
-  await checkLight(p, rotated, 'Night Foundry')
+  await checkLight(p, rotated, false)
   await click(p, 'Reset camera')
   await sleep(p, 1100)
   await click(p, 'Viewport telemetry')
@@ -172,6 +192,9 @@ try {
   await nav(p, 'Consulting')
   await waitPanel(p, 'consulting')
   assert.equal(await p.locator('.tracks a').count(), 3)
+  await p.locator('.tracks a[href="#consulting/3d-printables"]').click()
+  await waitPanel(p, 'consulting/3d-printables')
+  await checkTrack(p)
   await nav(p, 'Contact')
   await waitPanel(p, 'contact')
   await shot(p, 'contact')
@@ -204,14 +227,16 @@ try {
   await m.waitForSelector('canvas')
   await m.waitForFunction(() => document.querySelector('#stats')?.textContent.includes('K TRIS'))
   await sleep(m, 650)
+  assert.equal(await m.getByRole('switch', { name: 'Desk lamp' }).isChecked(), false)
   await shot(m, 'mobile')
-  for (const [i, [, , route]] of targets.entries()) {
+  for (const [i, , , route] of targets) {
     const before = route === 'light' && (await pinPositions(m))
     await m.locator('[data-pin="' + i + '"]').tap()
-    if (route === 'light') await checkLight(m, before, 'Studio Daylight')
+    if (route === 'light') await checkLight(m, before, true)
     else {
       await waitPanel(m, route)
       if (route.includes('consulting')) await checkTrack(m)
+      if (i === 1) await shot(m, 'mobile-figurine')
       if (i === 2) await shot(m, 'mobile-track')
       await click(m, 'Close panel')
       await sleep(m, 1050)

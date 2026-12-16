@@ -36,7 +36,7 @@ export const useAppStore = create<{
   setLens: (l: Lens) => void
   panel: string
   shader: Shader
-  day: boolean
+  lampOn: boolean
   lite: boolean
   setLite: (b: boolean) => void
   reset: number
@@ -52,7 +52,7 @@ export const useAppStore = create<{
   },
   panel: route(),
   shader: 'PBR',
-  day: false,
+  lampOn: false,
   lite: matchMedia('(prefers-reduced-motion: reduce)').matches || read('view') === '2d',
   setLite: (lite) => {
     save('view', lite ? '2d' : '3d')
@@ -61,7 +61,7 @@ export const useAppStore = create<{
   reset: 0,
   ready: false,
   hover: -1,
-  toggleLight: () => set((s) => ({ day: !s.day })),
+  toggleLight: () => set((s) => ({ lampOn: !s.lampOn })),
 }))
 export const update = useAppStore.setState
 export const go = (path = '') => {

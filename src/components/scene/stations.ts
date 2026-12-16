@@ -1,5 +1,10 @@
+// Center the display base between the mouse mat and the desk's right edge.
+export const figurinePosition = [3.21, 0, 1.38] as const
+
+// Keep hotspot numbers stable when a station is removed from the desk.
 export const stations = [
   {
+    pin: 0,
     id: 'turntable-bust',
     title: 'Work gallery',
     path: 'work',
@@ -9,24 +14,27 @@ export const stations = [
     focus: [-2.46, 1.47, 0.09],
   },
   {
-    id: 'resin-printer',
+    pin: 1,
+    id: 'print-figurine',
     title: '3D printables',
     path: 'consulting/3d-printables',
-    pos: [3.59, 0, -1.046],
-    angle: -0.25,
-    anchor: [0.88, 1.7, 0.33],
-    focus: [3.4, 1.24, -0.95],
+    pos: figurinePosition,
+    angle: -0.44,
+    anchor: [0.83, 0.23, 0.48],
+    focus: [figurinePosition[0], 1, figurinePosition[2]],
   },
   {
+    pin: 2,
     id: 'agent-console',
     title: 'AI & playables',
     path: 'consulting/no-code-gamedev',
-    pos: [2.79, 0, 1.394],
+    pos: [3.59, 0, -1.046],
     angle: -0.147,
-    anchor: [0.982, 0.71, 0.58],
-    focus: [2.74, 0.66, 1.37],
+    anchor: [0.92, 1.08, -0.39],
+    focus: [3.54, 0.66, -1.07],
   },
   {
+    pin: 3,
     id: 'sculpt-monitor',
     title: '3D game assets',
     path: 'consulting/game-assets',
@@ -36,6 +44,7 @@ export const stations = [
     focus: [0.1, 1.33, -1.18],
   },
   {
+    pin: 4,
     id: 'studio-dossier',
     title: 'Interactive CV',
     path: 'cv',
@@ -45,6 +54,7 @@ export const stations = [
     focus: [-1.85, 0.2, 1.75],
   },
   {
+    pin: 5,
     id: 'desk-lamp',
     title: 'Toggle lighting',
     path: 'light',
